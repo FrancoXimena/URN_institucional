@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="page-header">
+    <h1><i class="fa-solid fa-user-{% if alumno %}pen{% else %}plus{% endif %}"></i> {% if alumno %}Editar Alumno{% else %}Registrar Alumno{% endif %}</h1>
+    <a href="/alumnos" class="btn btn-outline"><i class="fa-solid fa-arrow-left"></i> Regresar</a>
+</div>
+
+<div class="form-card">
+    <form action="{% if alumno %}/alumnos/actualizar/{{ alumno._id }}{% else %}/alumnos/guardar{% endif %}" method="POST">
+        <div class="form-group">
+            <label>Matr&iacute;cula</label>
+            <input type="text" name="matricula" placeholder="Ej. A20240001" value="{{ alumno.matricula if alumno }}" required>
+        </div>
+        <div class="form-group">
+            <label>Nombre</label>
+            <input type="text" name="nombre" placeholder="Ej. Carlos" value="{{ alumno.nombre if alumno }}" required>
+        </div>
+        <div class="form-group">
+            <label>Apellido</label>
+            <input type="text" name="apellido" placeholder="Ej. Mendoza" value="{{ alumno.apellido if alumno }}" required>
+        </div>
+        <div class="form-group">
+            <label>Carrera</label>
+            <select name="carrera" required>
+                <option value="" disabled {% if not alumno %}selected{% endif %}>Selecciona la carrera</option>
+                <option value="Ingeniería en Sistemas Computacionales" {% if alumno and alumno.carrera == "Ingeniería en Sistemas Computacionales" %}selected{% endif %}>Ingenier&iacute;a en Sistemas Computacionales</option>
+                <option value="Ingeniería Industrial" {% if alumno and alumno.carrera == "Ingeniería Industrial" %}selected{% endif %}>Ingenier&iacute;a Industrial</option>
+                <option value="Licenciatura en Administración" {% if alumno and alumno.carrera == "Licenciatura en Administración" %}selected{% endif %}>Licenciatura en Administraci&oacute;n</option>
+                <option value="Licenciatura en Contaduría" {% if alumno and alumno.carrera == "Licenciatura en Contaduría" %}selected{% endif %}>Licenciatura en Contadur&iacute;a</option>
+                <option value="Licenciatura en Derecho" {% if alumno and alumno.carrera == "Licenciatura en Derecho" %}selected{% endif %}>Licenciatura en Derecho</option>
+                <option value="Ingeniería Civil" {% if alumno and alumno.carrera == "Ingeniería Civil" %}selected{% endif %}>Ingenier&iacute;a Civil</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Semestre</label>
+            <select name="semestre" required>
+                <option value="" disabled {% if not alumno %}selected{% endif %}>Selecciona el semestre</option>
+                {% for s in ["1","2","3","4","5","6","7","8","9"] %}
+                <option value="{{ s }}" {% if alumno and alumno.semestre == s %}selected{% endif %}>{{ s }}{% if s == "1" %}er{% elif s == "2" %}do{% elif s == "3" %}er{% else %}to{% endif %} Semestre</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Correo institucional</label>
+            <input type="email" name="email" placeholder="Ej. carlos.mendoza@urn.edu.mx" value="{{ alumno.email if alumno }}" required>
+        </div>
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary"><i class="fa-solid fa-check"></i> {% if alumno %}Actualizar alumno{% else %}Guardar alumno{% endif %}</button>
+            <a href="/alumnos" class="btn btn-outline">Cancelar</a>
+        </div>
+    </form>
+</div>
+
+{% endblock %}

@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="page-header">
+    <h1><i class="fa-solid fa-file-pen"></i> Inscripciones</h1>
+    <a href="/inscripciones/nueva" class="btn btn-primary"><i class="fa-solid fa-plus"></i> Nueva inscripci&oacute;n</a>
+</div>
+
+{% if inscripciones %}
+<table>
+    <thead>
+        <tr>
+            <th>Alumno</th>
+            <th>Matr&iacute;cula</th>
+            <th>Materia</th>
+            <th>Grupo</th>
+            <th>Periodo</th>
+            <th>Fecha</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for ins in inscripciones %}
+        <tr>
+            <td><strong>{{ ins.alumno }}</strong></td>
+            <td><span class="tag tag-indigo">{{ ins.matricula }}</span></td>
+            <td>{{ ins.materia }}</td>
+            <td>{{ ins.grupo }}</td>
+            <td>{{ ins.periodo }}</td>
+            <td>{{ ins.fecha_inscripcion }}</td>
+            <td>
+                <div class="acciones-row">
+                    <a href="/inscripciones/editar/{{ ins._id }}" class="btn-icon btn-edit" title="Editar"><i class="fa-solid fa-pen"></i></a>
+                    <a href="/inscripciones/eliminar/{{ ins._id }}" class="btn-icon btn-delete" title="Eliminar" onclick="return confirm('Eliminar esta inscripcion?')"><i class="fa-solid fa-trash"></i></a>
+                </div>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<div class="empty-state">
+    <i class="fa-solid fa-file-signature"></i>
+    <p>No hay inscripciones registradas.</p>
+    <a href="/inscripciones/nueva" class="btn btn-primary">Crear primera inscripci&oacute;n</a>
+</div>
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="page-header">
+    <h1><i class="fa-solid fa-pen-to-square"></i> {% if inscripcion %}Editar Inscripci&oacute;n{% else %}Nueva Inscripci&oacute;n{% endif %}</h1>
+    <a href="/inscripciones" class="btn btn-outline"><i class="fa-solid fa-arrow-left"></i> Regresar</a>
+</div>
+
+<div class="form-card">
+    <form action="{% if inscripcion %}/inscripciones/actualizar/{{ inscripcion._id }}{% else %}/inscripciones/guardar{% endif %}" method="POST">
+        <div class="form-group">
+            <label>Nombre del alumno</label>
+            <input type="text" name="alumno" placeholder="Ej. Carlos Mendoza" value="{{ inscripcion.alumno if inscripcion }}" required>
+        </div>
+        <div class="form-group">
+            <label>Matr&iacute;cula</label>
+            <input type="text" name="matricula" placeholder="Ej. A20240001" value="{{ inscripcion.matricula if inscripcion }}" required>
+        </div>
+        <div class="form-group">
+            <label>Materia</label>
+            <input type="text" name="materia" placeholder="Ej. Base de Datos Avanzadas" value="{{ inscripcion.materia if inscripcion }}" required>
+        </div>
+        <div class="form-group">
+            <label>Grupo</label>
+            <select name="grupo" required>
+                <option value="" disabled {% if not inscripcion %}selected{% endif %}>Selecciona el grupo</option>
+                {% for g in ["A","B","C","D"] %}
+                <option value="{{ g }}" {% if inscripcion and inscripcion.grupo == g %}selected{% endif %}>Grupo {{ g }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Periodo</label>
+            <select name="periodo" required>
+                <option value="" disabled {% if not inscripcion %}selected{% endif %}>Selecciona el periodo</option>
+                {% for p in ["Enero - Junio 2026","Agosto - Diciembre 2026","Enero - Junio 2027"] %}
+                <option value="{{ p }}" {% if inscripcion and inscripcion.periodo == p %}selected{% endif %}>{{ p }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Fecha de inscripci&oacute;n</label>
+            <input type="date" name="fecha_inscripcion" value="{{ inscripcion.fecha_inscripcion if inscripcion }}" required>
+        </div>
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary"><i class="fa-solid fa-check"></i> {% if inscripcion %}Actualizar inscripci&oacute;n{% else %}Guardar inscripci&oacute;n{% endif %}</button>
+            <a href="/inscripciones" class="btn btn-outline">Cancelar</a>
+        </div>
+    </form>
+</div>
+
+{% endblock %}

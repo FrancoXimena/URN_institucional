@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="page-header">
+    <h1><i class="fa-solid fa-book"></i> Materias</h1>
+    <a href="/materias/nueva" class="btn btn-primary"><i class="fa-solid fa-plus"></i> Agregar materia</a>
+</div>
+
+{% if materias %}
+<table>
+    <thead>
+        <tr>
+            <th>Clave</th>
+            <th>Nombre</th>
+            <th>Cr&eacute;ditos</th>
+            <th>Docente</th>
+            <th>Horario</th>
+            <th>Aula</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for materia in materias %}
+        <tr>
+            <td><span class="tag tag-indigo">{{ materia.clave }}</span></td>
+            <td><strong>{{ materia.nombre }}</strong></td>
+            <td>{{ materia.creditos }}</td>
+            <td>{{ materia.docente }}</td>
+            <td>{{ materia.horario }}</td>
+            <td>{{ materia.aula }}</td>
+            <td>
+                <div class="acciones-row">
+                    <a href="/materias/editar/{{ materia._id }}" class="btn-icon btn-edit" title="Editar"><i class="fa-solid fa-pen"></i></a>
+                    <a href="/materias/eliminar/{{ materia._id }}" class="btn-icon btn-delete" title="Eliminar" onclick="return confirm('Eliminar esta materia?')"><i class="fa-solid fa-trash"></i></a>
+                </div>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<div class="empty-state">
+    <i class="fa-solid fa-book-open"></i>
+    <p>No hay materias registradas.</p>
+    <a href="/materias/nueva" class="btn btn-primary">Agregar primera materia</a>
+</div>
+{% endif %}
+
+{% endblock %}
